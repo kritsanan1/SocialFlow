@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 98%);
+  --foreground: hsl(213, 20%, 21%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(213, 20%, 21%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(213, 20%, 21%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(231, 70%, 71%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(254, 35%, 55%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(320, 85%, 79%);
+  --accent-foreground: hsl(213, 20%, 21%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(60, 9%, 98%);
+  --ring: hsl(213, 20%, 21%);
+  --radius: 0.5rem;
+  --success: hsl(142, 71%, 45%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --popover: hsl(240, 10%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 4%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 4%, 16%);
+  --input: hsl(240, 4%, 16%);
+  --primary: hsl(231, 70%, 71%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(254, 35%, 55%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(320, 85%, 79%);
+  --accent-foreground: hsl(213, 20%, 21%);
+  --destructive: hsl(0, 63%, 31%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 5%, 84%);
+  --success: hsl(142, 71%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(231, 70%, 71%) 0%, hsl(254, 35%, 55%) 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(320, 85%, 79%) 0%, hsl(351, 83%, 61%) 100%);
+  }
+  
+  .card-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  .sidebar-transition {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .platform-facebook { 
+    background-color: hsl(221, 44%, 41%); 
+  }
+  
+  .platform-twitter { 
+    background-color: hsl(203, 89%, 53%); 
+  }
+  
+  .platform-instagram { 
+    background: linear-gradient(45deg, hsl(237, 73%, 70%), hsl(237, 73%, 70%), hsl(291, 64%, 42%), hsl(326, 82%, 67%), hsl(14, 100%, 57%)); 
+  }
+  
+  .platform-linkedin { 
+    background-color: hsl(201, 100%, 35%); 
+  }
+  
+  .platform-tiktok { 
+    background-color: hsl(0, 0%, 0%); 
+  }
+  
+  .platform-youtube { 
+    background-color: hsl(0, 100%, 50%); 
+  }
+}
