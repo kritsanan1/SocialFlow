@@ -1,0 +1,307 @@
+Create a modern, user-friendly web-based Content Management System (CMS) named SocialSync on Replit to manage social media content using Ayrshare APIs. The system should allow users to create, schedule, and analyze posts across multiple platforms (e.g., Facebook, Instagram, X, LinkedIn, TikTok, YouTube) with minimal coding, leveraging Replit’s no-code/low-code features (visual editor, templates, AI tools) and Ayrshare’s unified API. The app should be responsive, secure, and scalable, with a focus on ease of use for non-technical users.
+Requirements
+
+No-Code/Low-Code Priority: Use Replit’s visual editor, pre-built templates, and AI tools (Replit Agent, Assistant) to minimize manual coding. Only include custom code when necessary (e.g., for specific Ayrshare API integrations).
+Frontend: Build a responsive UI using a Replit React template with Tailwind CSS, customized via the visual editor or low-code components.
+Backend: Use a Replit Flask template for API handling, with pre-configured routes for Ayrshare integration, manageable via Replit’s Secrets for API keys.
+Database: Use Replit Database (ReplDB) or SQLite for storing user settings, draft posts, and analytics summaries, configurable through Replit’s interface.
+Authentication: Implement replAuth for user login, configurable without coding.
+Social Media Integration: Connect to Ayrshare APIs for posting, scheduling, media uploads, analytics, and multi-user profile management (using Profile Keys for Business Plan users).
+Replit Advanced Features:
+
+Use Extended Thinking to optimize API call structures and UI layouts.
+Use High-Power Models for generating complex components (e.g., analytics dashboards) and Ayrshare API integrations.
+Save Checkpoints after each major feature implementation.
+Use Rollback if issues arise during development.
+
+
+Deployment: Use Replit’s one-click Autoscale deployment for live hosting.
+
+Core Features
+
+Dashboard:
+
+Display post statistics (e.g., total posts, engagement metrics) using a pre-built Replit chart component (Chart.js-based).
+Show a calendar for scheduled posts, customizable via Replit’s visual editor.
+Include quick-action buttons for creating new posts or uploading media.
+
+
+Content Management:
+
+Form to create/edit posts with fields for text, platform selection, hashtags, and media URLs, built using Replit’s form builder or low-code React components.
+Media library for uploading images/videos to Ayrshare, using drag-and-drop in the visual editor.
+Preview pane for posts before publishing.
+
+
+Social Media Integration:
+
+Connect to Ayrshare APIs to post/schedule content to multiple platforms (e.g., Facebook, Instagram, X, LinkedIn, TikTok, YouTube).
+Support bulk posting and hashtag generation (via Ayrshare’s auto-hashtag feature).
+Display post history and analytics (likes, shares, comments) in a table or card layout.
+
+
+User Management:
+
+Multi-user support with replAuth, configurable via Replit’s authentication settings.
+Role-based permissions (Admin, Editor, Viewer) set up through Replit’s interface.
+Option to input Ayrshare Profile Keys for multi-user social media management.
+
+
+Settings:
+
+Manage Ayrshare API Key and Profile Keys via Replit Secrets.
+Configure social media account connections and notification preferences.
+Export post data as CSV, using Replit’s file export feature.
+
+
+
+Technology Stack
+
+Frontend: Replit React template with Tailwind CSS, customized via visual editor or low-code components (e.g., Material-UI, React Hook Form).
+Backend: Replit Flask template with pre-configured routes for Ayrshare API calls, using requests library or Ayrshare Python SDK.
+Database: Replit Database (ReplDB) or SQLite, managed via Replit’s database interface.
+Authentication: replAuth, set up through Replit’s authentication settings.
+Libraries (auto-installed by Replit):
+
+Frontend: React, Axios, Tailwind CSS, Chart.js (for analytics visualizations).
+Backend: Flask, Flask-CORS, Requests, Flask-SQLAlchemy (if SQLite is used).
+
+
+Ayrshare API Endpoints:
+
+/post: Create posts.
+/history: Retrieve post history.
+/analytics: Fetch engagement metrics.
+/upload: Upload media to Ayrshare’s media library.
+/profiles: Manage user profiles (Business Plan).
+
+
+
+UI/UX Requirements
+
+Design: Modern, responsive UI with Tailwind CSS, using Replit’s visual editor to customize layouts.
+Color Palette: Blue (#1E40AF), White (#FFFFFF), Gray (#F3F4F6).
+Font: Inter (via Google Fonts), 16px for body, 24px for headings.
+Components:
+
+Sidebar for navigation (Dashboard, Content, Social, Users, Settings).
+Card-based dashboard for stats and quick actions.
+Form for post creation with drag-and-drop media upload.
+Table or card layout for post history and analytics.
+
+
+
+Project Structure
+textSocialSync/
+├── frontend/
+│   ├── src/
+│   │   ├── components/        # Reusable UI components (e.g., PostForm, AnalyticsCard)
+│   │   ├── pages/             # Page components (e.g., Dashboard, ContentManager)
+│   │   ├── assets/            # Static assets (images, icons)
+│   │   └── App.jsx            # Main React app
+│   ├── public/
+│   └── package.json           # Managed by Replit
+├── backend/
+│   ├── app/
+│   │   ├── routes/            # API routes (post, history, analytics, upload)
+│   │   ├── models/            # Database models (if using SQLite)
+│   │   └── utils/             # Ayrshare API wrapper
+│   ├── config.py              # Configuration (API keys, database)
+│   └── requirements.txt       # Managed by Replit
+├── database/                  # ReplDB or SQLite database
+└── README.md                  # Project documentation
+Ayrshare API Integration
+Use the provided example_code.py as a reference for Ayrshare API integration, but adapt it for no-code/low-code:
+
+Wrapper Class: Extend the AyrshareAPI class from example_code.py to include methods for all required endpoints (/post, /history, /analytics, /upload, /profiles).
+Headers: Configure Authorization: Bearer {API_KEY} and Profile-Key: {PROFILE_KEY} (if applicable) in Replit Secrets.
+Endpoints:
+
+/post: Post or schedule content with fields for post, platforms, mediaUrls, scheduleDate, and autoHashtag.
+/history: Fetch post history for the last 30 days.
+/analytics: Retrieve engagement metrics (likes, shares, comments) for posts.
+/upload: Upload media files to Ayrshare’s media library.
+/profiles: Manage user profiles for multi-user support (Business Plan).
+
+
+Error Handling: Display user-friendly error messages (e.g., “Invalid API Key” or “Rate Limit Exceeded”) in the UI, using Replit’s error logging.
+
+Database Schema (Low-Code)
+Use Replit Database (ReplDB) for simplicity, configurable via Replit’s interface:
+
+Users: Store user IDs, roles (Admin, Editor, Viewer), and Ayrshare Profile Keys.
+Content: Store post drafts (title, body, media_urls, platforms, status, scheduled_time).
+Social Posts: Track posted content (content_id, platform, post_id, status, posted_at).
+Analytics: Store engagement metrics (social_post_id, likes, shares, comments, reach).
+
+If SQLite is preferred, use the schema from Master Prompt สำหรับการสร้างเว็บไซต์ระบบการจัดการ Content ด้วย Ayrshare APIs และ Replit.md, but manage it via Replit’s database tools.
+No-Code/Low-Code Development Process
+
+Setup:
+
+Create a new Replit project using the “React + Flask” template.
+Add dependencies (react, axios, tailwindcss, chart.js, flask, requests, flask-cors) via Replit’s package manager.
+Store Ayrshare API Key and Profile Key in Replit Secrets.
+
+
+Frontend (React):
+
+Use Replit’s visual editor to customize the React template based on react_example.jsx.
+Drag-and-drop components for the dashboard, post form, and analytics display.
+Use Tailwind CSS classes for styling via the editor.
+Implement navigation with React Router using a pre-built sidebar component.
+
+
+Backend (Flask):
+
+Use the Flask template to set up API routes based on example_code.py.
+Configure routes (/api/post, /api/history, /api/analytics, /api/upload) using Replit’s code editor or AI Assistant.
+Integrate Ayrshare API calls with minimal coding, using the AyrshareAPI class.
+
+
+Database:
+
+Set up ReplDB via Replit’s database interface for storing user settings and drafts.
+Alternatively, configure SQLite using Replit’s database tools if more structure is needed.
+
+
+Authentication:
+
+Enable replAuth via Replit’s authentication settings, no coding required.
+Map user roles to permissions in the UI.
+
+
+Testing:
+
+Use Replit’s real-time preview to test UI and API calls.
+Test Ayrshare API integrations with sample posts and media uploads.
+Use Replit’s console for error logging and debugging.
+
+
+Deployment:
+
+Deploy using Replit’s Autoscale deployment feature.
+Export the project to a GitHub repository for version control.
+
+
+
+Replit Advanced Features
+
+Extended Thinking: Use to optimize UI layouts (e.g., dashboard card placement) and API call efficiency (e.g., batching Ayrshare requests).
+High-Power Models: Generate complex components (e.g., analytics charts) and Ayrshare API wrapper logic.
+Checkpoints: Save after completing each feature (e.g., post creation, analytics display).
+Rollback: Revert to the last checkpoint if a feature implementation fails (e.g., API errors).
+Replit Agent: Prompt the Agent for tasks like “Create a React form for post creation with Tailwind CSS” or “Set up a Flask route for Ayrshare /post endpoint.”
+Replit Assistant: Use for inline explanations of generated code or debugging API errors.
+
+Security Considerations
+
+Store API keys in Replit Secrets, accessible via os.getenv("AYRSHARE_API_KEY").
+Use HTTPS for all communications (enabled by default in Replit).
+Validate user inputs in the frontend (using React Hook Form) and backend (using Flask validators).
+Implement rate limiting for API calls to prevent abuse, configurable via Flask.
+Sanitize media uploads to prevent security vulnerabilities.
+
+Performance Optimization
+
+Cache Ayrshare API responses in ReplDB to reduce calls.
+Use pagination for post history and analytics displays, configurable via Replit’s UI tools.
+Optimize images/videos before uploading to Ayrshare, using Replit’s file management.
+Minimize API calls by batching posts (e.g., using bulk_post from example_code.py).
+
+Testing Strategy
+
+Unit Tests: Use Replit’s testing tools to validate backend routes and frontend components.
+Integration Tests: Test Ayrshare API calls (post, history, analytics) via Replit’s console.
+End-to-End Tests: Simulate user flows (e.g., creating a post, scheduling, viewing analytics) using Replit’s preview.
+AI-Assisted Testing: Use Replit Agent to generate test cases for critical paths.
+
+Deliverables
+
+A fully functional SocialSync CMS on Replit, built with no-code/low-code tools.
+Deployed app via Replit’s Autoscale deployment.
+Exported GitHub repository for version control.
+Documentation in README.md explaining setup, usage, and Ayrshare integration.
+
+Constraints
+
+Stay within Replit’s free tier limits (3 apps, 10 checkpoints) or use a Core subscription for unlimited checkpoints.
+Adhere to Ayrshare’s rate limits (check documentation for specifics).
+Ensure compatibility with Ayrshare’s Business Plan for Profile Key features.
+
+Implementation Plan
+
+Week 1: Setup and Authentication
+
+Create Replit project with React + Flask template.
+Configure replAuth and Replit Secrets for Ayrshare API Key.
+Checkpoint: Basic project setup with authentication.
+
+
+Week 2: Dashboard and Post Creation
+
+Build dashboard with stats and calendar using visual editor.
+Create post form with platform selection, hashtags, and media upload.
+Set up /api/post route for Ayrshare integration.
+Checkpoint: Functional post creation and dashboard.
+
+
+Week 3: Scheduling and History
+
+Add scheduling functionality to post form.
+Display post history in a table using a pre-built component.
+Set up /api/history route for Ayrshare history endpoint.
+Checkpoint: Scheduling and history features.
+
+
+Week 4: Analytics and Media Management
+
+Build analytics dashboard with Chart.js, customized via visual editor.
+Set up /api/analytics and /api/upload routes.
+Add drag-and-drop media upload to the form.
+Checkpoint: Analytics and media features.
+
+
+Week 5: User Management and Deployment
+
+Configure multi-user support with replAuth and Profile Keys.
+Add settings page for API key and notification management.
+Deploy using Replit’s Autoscale feature.
+Checkpoint: Fully deployed app.
+
+
+Week 6: Testing and Refinement
+
+Test all features using Replit’s preview and console.
+Refine UI/UX based on feedback, using Extended Thinking.
+Export to GitHub and finalize documentation.
+Checkpoint: Final tested app.
+
+
+
+Prompting Guidelines
+
+Break Tasks into Steps: Prompt Replit Agent for specific tasks (e.g., “Create a React component for post creation with Tailwind CSS”).
+Be Specific: Include details like file names, desired styles, or error messages (e.g., “Fix 401 Unauthorized error in Ayrshare /post call”).
+Use Visual Editor: Customize UI components without coding where possible.
+Provide Feedback: If the Agent’s output is incorrect, refine the prompt (e.g., “Add hashtag support to the post form”).
+Leverage AI Tools: Use Replit Assistant for code explanations and debugging.
+
+Example Follow-Up Prompts
+
+“Create a React dashboard with a card layout showing total posts and engagement, styled with Tailwind CSS.”
+“Set up a Flask route for Ayrshare’s /post endpoint using the AyrshareAPI class from example_code.py.”
+“Add a drag-and-drop media upload component to the post form using Replit’s visual editor.”
+“Generate a Chart.js bar chart for analytics data, showing likes and shares per platform.”
+
+Next Steps
+Please review this implementation plan and confirm if I should proceed with prompting Replit Agent to start building the SocialSync CMS. Alternatively, specify any changes to the requirements or priorities (e.g., focus on specific features, adjust timelines).
+
+Why This Prompt is Enhanced for No-Code/Low-Code
+
+No-Code Focus: Emphasizes Replit’s visual editor, templates, and AI tools to reduce manual coding, making it accessible for non-technical users.
+Simplified Integration: Leverages pre-built components and Replit’s package manager to streamline Ayrshare API setup.
+Replit Features: Fully utilizes Extended Thinking, High-Power Models, Checkpoints, and Rollback for robust development.
+User-Friendly: Prioritizes intuitive UI/UX with drag-and-drop forms, pre-styled components, and clear error messages.
+Scalable and Secure: Incorporates best practices from the provided documents (e.g., security, performance optimization) while keeping implementation simple.
+Aligned with Documents: Builds on react_example.jsx for frontend, example_code.py for backend, and Ayrshare/Replit documentation for accurate integration.
